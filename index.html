@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Kamu, Nana ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Ambient Floating Petals & Stars Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- YouTube Background Music Player (Q4HyYE_cEo8) -->
+  <div id="yt-player-container" class="yt-hidden" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Music Toggle -->
+  <button id="music-toggle" class="music-btn hidden" aria-label="Putar atau hentikan musik"
+    title="Green Day - Last Night on Earth">
+    <span class="music-icon" id="music-icon">♪</span>
+    <span class="music-label" id="music-label">Last Night on Earth</span>
+  </button>
+
+  <main class="app-container">
+    <!-- STAGE 1: ENVELOPE INTRO -->
+    <section id="stage-envelope" class="stage active" aria-label="Pembukaan Surat">
+      <div class="intro-badge">Untukmu</div>
+      <h1 class="hero-title">Hai, <span class="her-name">Triana Afifa</span></h1>
+      <p class="hero-subtitle">Ada beberapa hal yang pengin aku sampaikan ke kamu.</p>
+
+      <div class="envelope-wrapper" id="envelope-trigger" role="button" tabindex="0" aria-label="Buka amplop surat">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-letter-preview">
+            <p class="preview-script">Untuk <span class="her-name">Triana Afifa</span> ♡</p>
+          </div>
+          <div class="wax-seal" aria-hidden="true">
+            <span>♡</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="open-envelope-btn" class="btn btn-primary pulse-soft">
+        Buka Suratnya
+      </button>
+    </section>
+
+    <!-- STAGE 2: REASONS & MEMORIES -->
+    <section id="stage-reasons" class="stage" aria-label="Tentang Kamu">
+      <div class="section-header">
+        <span class="eyebrow">Tentang Kamu</span>
+        <h2>Hal-hal yang Aku Suka</h2>
+        <p class="section-desc">Ketuk setiap kartu untuk membukanya.</p>
+      </div>
+
+      <div class="cards-grid" id="reasons-grid">
+        <article class="memory-card" tabindex="0">
+          <div class="card-inner">
+            <div class="card-front">
+              <span class="card-num">01</span>
+              <div class="card-icon">☕</div>
+              <h3>Obrolan Kita</h3>
+              <span class="tap-hint">Ketuk untuk baca</span>
+            </div>
+            <div class="card-back">
+              <p>Hari yang capek sekalipun selalu terasa lebih ringan kalau udah ngobrol sama kamu.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="memory-card" tabindex="0">
+          <div class="card-inner">
+            <div class="card-front">
+              <span class="card-num">02</span>
+              <div class="card-icon">🎧</div>
+              <h3>Kehadiranmu</h3>
+              <span class="tap-hint">Ketuk untuk baca</span>
+            </div>
+            <div class="card-back">
+              <p>Cerita, candaan, dan kabar dari kamu selalu jadi hal yang aku tunggu setiap hari.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="memory-card" tabindex="0">
+          <div class="card-inner">
+            <div class="card-front">
+              <span class="card-num">03</span>
+              <div class="card-icon">🌿</div>
+              <h3>Rasa Nyaman</h3>
+              <span class="tap-hint">Ketuk untuk baca</span>
+            </div>
+            <div class="card-back">
+              <p>Sama kamu, aku bisa jadi diri sendiri tanpa perlu jaim atau berpura-pura.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="stage-actions">
+        <button id="to-letter-btn" class="btn btn-primary">
+          Baca Suratnya →
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 3: THE LOVE LETTER -->
+    <section id="stage-letter" class="stage" aria-label="Surat Pengakuan">
+      <div class="letter-paper">
+        <div class="letter-header">
+          <span class="eyebrow">Surat Kecil</span>
+          <p class="letter-date" id="letter-date"></p>
+        </div>
+
+        <div class="letter-body">
+          <p class="letter-salutation">Untuk <span class="her-name">Triana Afifa</span>,</p>
+          <p id="typed-letter" class="typed-text"></p>
+          <p class="letter-signature" id="letter-signature">
+            Dari <span class="his-name">aku</span>.
+          </p>
+        </div>
+
+        <div class="stage-actions">
+          <button id="to-question-btn" class="btn btn-primary hidden">
+            Satu Pertanyaan Lagi →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: THE CONFESSION QUESTION -->
+    <section id="stage-question" class="stage" aria-label="Pertanyaan">
+      <div class="question-card">
+        <div class="floating-heart-emblem" aria-hidden="true">♡</div>
+        <span class="eyebrow">Dari Aku</span>
+        <h2 class="question-title">
+          <span class="her-name">Triana Afifa</span>,<br />will you be my girlfriend? ❤️
+        </h2>
+
+
+        <div class="answer-buttons" id="answer-buttons">
+          <button id="yes-btn" class="btn btn-yes">
+            Iya, aku mau
+          </button>
+          <button id="no-btn" class="btn btn-no">
+            Belum dulu
+          </button>
+        </div>
+        <p id="no-tease-msg" class="tease-msg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- STAGE 5: CELEBRATION / OFFICIAL (ROMANTIC EDITORIAL) -->
+    <section id="stage-celebration" class="stage" aria-label="Konfirmasi">
+      <article class="editorial-folio">
+        <div class="editorial-frame">
+          <span class="corner-ornament top-left" aria-hidden="true"></span>
+          <span class="corner-ornament top-right" aria-hidden="true"></span>
+          <span class="corner-ornament bottom-left" aria-hidden="true"></span>
+          <span class="corner-ornament bottom-right" aria-hidden="true"></span>
+
+          <header class="editorial-masthead reveal-item" style="--delay: 0.05s">
+            <span class="masthead-rule"></span>
+            <span class="masthead-label">14 Desember 2026</span>
+            <span class="masthead-rule"></span>
+          </header>
+
+          <div class="editorial-crest reveal-item" style="--delay: 0.16s" aria-hidden="true">
+            <svg viewBox="0 0 84 84" class="crest-svg">
+              <circle cx="42" cy="42" r="38" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 3" />
+              <circle cx="42" cy="42" r="32" fill="none" stroke="currentColor" stroke-width="0.75" />
+              <path d="M42 52.5 C42 52.5 29 44.2 29 35.8 C29 31.8 32.2 29 35.8 29 C38.4 29 40.7 30.5 42 32.7 C43.3 30.5 45.6 29 48.2 29 C51.8 29 55 31.8 55 35.8 C55 44.2 42 52.5 42 52.5 Z" fill="none" stroke="currentColor" stroke-width="1.35" />
+            </svg>
+          </div>
+
+          <div class="editorial-heading reveal-item" style="--delay: 0.28s">
+            <h2 class="editorial-title">A new chapter, with you.</h2>
+          </div>
+
+          <div class="editorial-divider reveal-item" style="--delay: 0.38s" aria-hidden="true">
+            <span class="div-line"></span>
+            <span class="div-diamond"></span>
+            <span class="div-line"></span>
+          </div>
+
+          <p class="editorial-quote reveal-item" style="--delay: 0.48s">
+            Terima kasih sudah bersedia berjalan bersama. Semoga kita bisa saling mengenal lebih jauh, tumbuh bersama, dan menciptakan banyak cerita baik ke depannya.
+          </p>
+
+          <div class="editorial-ledger reveal-item" style="--delay: 0.58s">
+            <div class="ledger-cell">
+              <span class="ledger-label">Tanggal</span>
+              <span class="ledger-value" id="official-date">14 Desember 2026</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-label">Status</span>
+              <span class="ledger-value ledger-status">Our Beginning</span>
+            </div>
+          </div>
+
+          <footer class="editorial-actions reveal-item" style="--delay: 0.7s">
+            <button id="reply-wa-btn" class="btn btn-editorial-primary">
+              <span>Kirim Jawaban ke WhatsApp</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+            <button id="replay-btn" class="btn btn-editorial-ghost">
+              Ulangi dari Awal
+            </button>
+          </footer>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
